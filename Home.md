@@ -7,7 +7,7 @@
 In the following I want to ask some questions about CosmicOS.
 
 ### Message in general:
-* Did you ever hand the message over to some person which should decode it like the test message in the METI initiative (i.e. without any knowledge of it)?
+* Did you ever hand the message over to some person which should decode it like the test message in the METI initiative <http://www.dearet.org/> (i.e. without any knowledge of it)?
 * Is it possible to decode the message in an automated way (without to many assumptions), i.e. to generate a parsing tree or to perform a lexical analysis? Are there results or tools in computer science which allow that? Since an AI or ET who receives your message should have such a tool or result at hand, at least approximately ;-)
 * Connected with Question no. 2: Should ET or AI compile the message to receive an implementation like `cosh.js` at the end of the day?
 * I wondered if it is possible to train a neural network to decode your message.
