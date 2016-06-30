@@ -10,9 +10,14 @@ In the following I want to ask some questions about CosmicOS.
 * Did you ever hand the message over to some person which should decode it like the test message in the METI initiative <http://www.dearet.org/> (i.e. without any knowledge of it)?
 * Is it possible to decode the message in an automated way (without to many assumptions), i.e. to generate a parsing tree or to perform a lexical analysis? Are there results or tools in computer science which allow that? Since an AI or ET who receives your message should have such a tool or result at hand, at least approximately ;-)
 * Connected with Question no. 2: Should ET or AI compile the message to receive an implementation like `cosh.js` at the end of the day?
-* I wondered if it is possible to train a neural network to decode your message.
-* Are your bitcodes prefix free? Would that be an improvement for the decoding?
+* I wondered if it is possible to train a neural network to decode your message.* Are your bitcodes prefix free? Would that be an improvement for the decoding?
+
 * Did you already think about redundancy in the message body in case there are some signal errors?
+* Are your bitcodes prefix free? Would that be an improvement for the decoding?
+* I am not really into Scheme but for a more coherent syntax I would suggest to formulate every line of code
+  in a nested form of `(command parm1 parm2 ... parmn)` such that a recursive decoding per line is possible.
+  This should also be no problem for the is:int stuff `(is:int (unary (1) (0)))`. Is there any problem with such
+  a syntax unification which I am not aware of?
 
 ### Message specific:
 * Would it be a good idea to use blocks like in the METI initiative consisting of 8 numbers (for redundancy reasons) to encode your `0`, `1`, `2`, `3` alphabet?
