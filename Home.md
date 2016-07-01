@@ -55,5 +55,13 @@ The cosh seems not to work correctly for me:
 	cosmicos> (< 4 3)
 	Problem with 0 (intro)
 
-What did I do wrong? Comment: It seems that there is no `False` in the list of operators when you call `help`.
+What did I do wrong?
+ 
+Comment: It seems that there is no `False` in the list of operators when you call `help`. 
+OK, understood: At top level one may not use `()`
+
+	cosmicos> < 3 4
+	1
+	cosmicos> < 4 3
+	0
 
