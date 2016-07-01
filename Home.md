@@ -10,10 +10,9 @@ In the following I want to ask some questions about CosmicOS.
 * Did you ever hand the message over to some person which should decode it like the test message in the METI initiative <http://www.dearet.org/> (i.e. without any knowledge of it)?
 * Is it possible to decode the message in an automated way (without to many assumptions), i.e. to generate a parsing tree or to perform a lexical analysis? Are there results or tools in computer science which allow that? Since an AI or ET who receives your message should have such a tool or result at hand, at least approximately ;-)
 * Connected with Question no. 2: Should ET or AI compile the message to receive an implementation like `cosh.js` at the end of the day?
-* I wondered if it is possible to train a neural network to decode your message.* Are your bitcodes prefix free? Would that be an improvement for the decoding?
-
+* I wondered if it is possible to train a neural network to decode your message.
+* Are the bitcodes prefix free? Would that be an improvement for the decoding?
 * Did you already think about redundancy in the message body in case there are some signal errors?
-* Are your bitcodes prefix free? Would that be an improvement for the decoding?
 * I am not really into Scheme but for a more coherent syntax I would suggest to formulate every line of code
   in a nested form of `(command parm1 parm2 ... parmn)` such that a recursive decoding per line is possible.
   This should also be no problem for the is:int stuff `(is:int (unary (1) (0)))`. Is there any problem with such
@@ -37,6 +36,15 @@ In the following I want to ask some questions about CosmicOS.
 * I wondered why you care about real numbers? Is it not possible to rewrite all floating point (rational) numbers into the form (div int int)? A friend of mine mentioned that real numbers themselves might be a more or less cultural product whereas natural numbers, integer numbers, or rational numbers are not. I could ask him for a reference.
 * Natural constants like pi, e, and sqrt(2) can be formulated recursively (by using the appropriate series representations)
   Perhaps one can introduce an approximation operator which approximates the result by a (div int int) form? Like `(= (approx (pi) (div 1 10)) (div 22 7)) -> True`
+* I saw that `div` in your implementation is able to perform the integer division. We need a symbol for a rational
+  numbers, e.g., `(frac 22 7) -> (frac 22 7)` or `(frac 25 5) -> (frac 5 1) -> 5`.
+* Another implementation for floating point numbers in a simple form maybe something like `(float -5 1 1 2 1 3)`
+  which is equivalent to (the `-5` indicates to start at `1e-5`) `3*1e-5 + 1*1e-4 + 2*1e-3 + 1*1e-2 + 1*1e-1` = 
+  `0.11213`. Such constructions can be easily implemented in an object-oriented approach. It is for sure not the best
+  way but you can circumvent constructions like `(. v1 v2)` which are difficult to interpret (e.g. is the integer
+  v2 the fractional part itself or is it a fancy encoding?).
+   
+
 * Do you already have a symbol for infinity or is there an implementation for limiting procedures?
 
 ### `Cosh.js`:
