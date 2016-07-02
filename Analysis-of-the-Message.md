@@ -5,9 +5,7 @@ by translating the numbers into floats and fill up the missing numbers by NaNs. 
 into different lines is of course arbitrary. But it helps to see the gate-pictures or some other
 regular structures which provides a first orientation for at least a human receiver ;-).
 
-![message picture](https://github.com/joha2/cosmicos/blob/master/wiki_images/COS_message_picture.png)
-
-Notice that the picture lies at the fork repo for now. The link may be changed after it is merged.
+![message picture](https://github.com/paulfitz/cosmicos/blob/master/wiki_images/COS_message_picture.png)
 
 Another type of analysis to check whether the message contains a language (natural or constructed) is
 to see if it obeys Zipf's law (at least approximately): This means if one counts the words (after setting `2`,
@@ -29,6 +27,4 @@ Content of the picture:
   formulation.
 
 
-![message picture](https://github.com/joha2/cosmicos/blob/master/wiki_images/COS_zipfs_law.png)
-
-Notice that the picture lies at the fork repo for now. The link may be changed after it is merged.
+![message picture](https://github.com/paulfitz/cosmicos/blob/master/wiki_images/COS_zipfs_law.png)
