@@ -18,7 +18,16 @@ a power law (an approximate line in a log-log plot). There are a few drawbacks i
 * Since the description of Zipf's law is not very exact it is not sure that the decoders implements it in the correct manner. 
 * What does the picture **mean**?
 
-(**TODO** put comparisons of natural english/german/random/source text into the picture)
+Content of the picture:
+
+* Red dots indicate the ranked word frequency content of CosmicOS (taken from `index.txt`) `a = 0.032796, b = -1.687575`
+* Green dots indicate the same for a random text from the symbols `0` to `3`: It shows a step function like
+  behaviour and not a line-type one `a = 0.197912, b = -1.742364`
+* Yellow dots show the distribution of the Moby Dick text taken from (http://www.gutenberg.org) which is only
+  approximately a line `a = 0.043911, b = -1.130787`
+* According to the literature b for Moby Dick is nearly equal to one, which is typical for Zipf's law in its original
+  formulation.
+
 
 ![message picture](https://github.com/joha2/cosmicos/blob/master/wiki_images/COS_zipfs_law.png)
 
