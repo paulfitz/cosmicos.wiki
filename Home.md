@@ -49,6 +49,17 @@ I'm sure it is possible.  The decoder script that you wrote kinda starts on this
   `0.11213`. Such constructions can be easily implemented in an object-oriented approach. It is for sure not the best
   way but you can circumvent constructions like `(. v1 v2)` which are difficult to interpret (e.g. is the integer
   v2 the fractional part itself or is it a fancy encoding?).
+* Btw. this `(float ...)` construction can also be used to encode floating point numbers in basis `2`. Maybe one
+  could introduce `(floatbin -5 1 1 1 0 1 1 0 1 0) = 0*2^-5 + 1*2^-4 + 0*2^-3 + 1*2^-2 + 1*2^-1 + 0*2^0 + 1*2^1 +
+  1*2^2 + 1*2^3`
+* I would suggest for introducing floating point numbers: 
+  * First introduce integers in the manner it is already done in the message. 
+  * Second introduce integer division `(div ...)` as it is already done.
+  * Third introduce rational numbers `(frac ...)` by relating them to integer division `(div ...)` 
+    and afterwards show some calculation rules (by using variables and show equations).
+  * Fourth introduce the `(float ...)` [or `(floatbin ...)`] operation by relating it to `is:int`, `(div ...)`,
+    `(frac ...)` in this order.
+  * Five show some mixed operations with integers, div, fracs, floats 
    
 
 * Do you already have a symbol for infinity or is there an implementation for limiting procedures?
