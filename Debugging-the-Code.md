@@ -14,3 +14,6 @@ Write the following code into it to debug the bit encoding problems: (you may om
     // calls Parse.codify
 
 Afterwards edit the appropriate hx-Files and perform `make` in the build directory. Then check the output of `js debug.js` called from within the `build` directory. In the hx-Files you may use `trace` to obtain an output at `STDOUT`.
+
+Maybe the creation process of the message lasts veeeeery long due to several intermediate `trace` instructions. Then cancel it and `cp -vf ./transform/CosmicEval.js ./lib/cosmicos.js` to obtain an up-to-date js file for testing.
+
