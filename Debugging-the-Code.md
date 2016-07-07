@@ -4,7 +4,7 @@ Go into the `build` directory mentioned in `README.md` and create a file `debug.
 Write the following code into it to debug the bit encoding problems: (you may omit the comments ;-))
 
     var cosmicos = require('./lib/cosmicos').cosmicos;
-    var evl = new cosmicos.Evaluate()
+    var evl = new cosmicos.Evaluate();
 
     evl.applyOldOrder(); // old symbols introduced to start with at least something
 
