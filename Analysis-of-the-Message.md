@@ -36,12 +36,12 @@ Content of the picture:
 
 ## Entropy Analysis
 
-An additional analysis to decide whether the message is a purely random signal or it contains any information (i.e. dependencies between the symbols) is to analyse the Shannon-Boltzmann entropy `S = -sum_i p_i log(p_i, N)` where N is the number of characters in the alphabet and p_i is the probability (i.e. the relative frequency) of the i-th letter.
+An additional analysis to decide whether the message is a purely random signal or it contains any information (i.e. dependencies between the symbols) is to analyse the Shannon-Boltzmann entropy $S = -sum_{i=1}^N p_i log_N p_i$ where N is the number of characters in the alphabet and p_i is the probability (i.e. the relative frequency) of the i-th letter.
 
 * For a purely random signal all p_i are equal and `S = 1`
 * For a signal containing only one character of an alphabet with N > 1 `S = 0`
 
-For the following pictures also so-called n-grams (strings with n characters) where analysed in their respective frequencies. Therefore we plotted the entropy over the length of the n-grams for certain 'codes', namely Moby Dick (blue), CosmicOS (green), the METI-Message (pink, bright blue) in different encodings and for a random signal (red) containing only the characters 0, 1, 2, 3.
+For the following pictures also so-called n-grams (strings with n characters) where analysed in their respective frequencies. Therefore we plotted the entropy over the length of the n-grams for certain 'codes', namely Moby Dick (blue), CosmicOS (green), the METI-Message (magneta) in different encodings and for a random signal (red) containing only the characters 0, 1, 2, 3.
 
 ![entropy](https://github.com/joha2/cosmicos/blob/master/wiki_images/COS_entropy_ngram-length.png)
 
@@ -49,9 +49,9 @@ For the following pictures also so-called n-grams (strings with n characters) wh
 
 As you can see:
 * The random signal has always an entropy near `1` for all n
-* The Moby Dick signal has a local minimum and quickly goes up to `1` which means that very long n-grams (>20 characters) are nearly equally distributed and carry no information anymore
+* The Moby Dick signal has a local minimum and quickly goes up to `1` which means that very long n-grams (>20 characters) are nearly equally distributed and carry no information anymore; further it decays very fast to zero a little after `n=20` which means that there were just no words with this length which only contain `0123456780abcde...'.
 * The CosmicOS has a broad local minium (indicating information carrying blocks of varying length) and grows slowly up to one which means that also very long n-grams carry some information (think of the unless gates graphics)
-* The METI message shows nearly the same behaviour as the CosmicOS code, but there are spikes in the entropy. My guess is that these are the block lengths in the signal (because the METI message is encoded as 8-character blocks containing the number 0, 1, 2, 3, 4, 5, 6, 7)
+* The METI message shows nearly the same behaviour as the CosmicOS code, but there are spikes in the entropy. My guess is that these are the block lengths in the signal (because the METI message is encoded as 8-character blocks containing the number 0, 1, 2, 3, 4, 5, 6, 7); therefore the deepest spike appears at `n=8`
 * Since there is no signal like `111111...` appearing there is no zero entropy signal
 
 
