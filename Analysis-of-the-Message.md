@@ -41,7 +41,7 @@ An additional analysis to decide whether the message is a purely random signal o
 * For a purely random signal all p_i are equal and `S = 1`
 * For a signal containing only one character of an alphabet with N > 1 `S = 0`
 
-For the following pictures also so-called n-grams (strings with n characters) where analysed in their respective frequencies. Therefore we plotted the entropy over the length of the n-grams for certain 'codes', namely Moby Dick (blue), CosmicOS (green), the METI-Message (magneta) in different encodings and for a random signal (red) containing only the characters 0, 1, 2, 3.
+For the following pictures also so-called n-grams (strings with n characters) were analysed in their respective frequencies. Therefore we plotted the entropy over the length of the n-grams for certain 'codes', namely Moby Dick (blue), CosmicOS (green), the METI-Message (magenta) in different encodings and for a random signal (red) containing only the characters 0, 1, 2, 3.
 
 ![entropy](https://github.com/joha2/cosmicos/blob/master/wiki_images/COS_entropy_ngram-length.png)
 
