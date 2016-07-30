@@ -11,7 +11,7 @@ In the following I want to ask some questions about CosmicOS.
 
 This is a good idea, I'll look into it. - aw1231
 
-I don't know of anyone has done this.  I personally have had fun trying to decode other people's messages, including dearet - <https://github.com/paulfitz/dearet/blob/master/outcome.scm>
+I don't know of anyone has done this.  I personally have had fun trying to decode other people's messages, including dearet - <https://github.com/paulfitz/dearet/blob/master/outcome.scm> - paulfitz
 
 * Is it possible to decode the message in an automated way (without to many assumptions), i.e. to generate a parsing tree or to perform a lexical analysis? Are there results or tools in computer science which allow that? Since an AI or ET who receives your message should have such a tool or result at hand, at least approximately ;-)
 
