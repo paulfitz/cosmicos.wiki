@@ -82,3 +82,4 @@ OK, understood: At top level one may not use `()`
 	cosmicos> < 4 3
 	0
 
+@joha2 can you file this as a bug if you're still seeing `(< 4 3)` failing to work when running `cosh.js`?
