@@ -30,4 +30,47 @@ are copied directly into the message without any processing - this was me being 
 extension cued my editor to do basically the right syntax highlighting and parenthesis matching.
 `*.gate` files are circuit descriptions that get compiled into a few representations.
 
+The output of assembly is a file `build/transform/assem.txt` that looks like this (at time of writing):
+```
+== COS_License ==
+#   Author: 
+...
 
+== COS_Intro ==
+# MATH introduce numbers (in unary notation)
+# Here we count up from zero, go through some primes, etc. There is some
+# syntax around the numbers, but that doesn't need to be understood at
+# this point. We give numbers in a tweaked unary format, rather than the
+# encoding used in the main body of the message.
+intro is:int;
+is:int | unary 0;
+is:int | unary 1 0;
+is:int | unary 1 1 0;
+is:int | unary 1 1 1 0;
+is:int | unary 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0;
+is:int | unary 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0;
+intro is:square;
+is:square | unary 0;
+is:square | unary 1 0;
+is:square | unary 1 1 1 1 0;
+is:square | unary 1 1 1 1 1 1 1 1 1 0;
+...
+```
+
+ * Lines of the form `== section name ==` mark the beginning of sections.  The notion of sections is meta-information not intended for inclusion in the message itself.
+ * Lines that begin with `#` are comments, for use during development, and not intended for inclusion in the message itself.
+ * Lines ending with a `;` are textual versions of material intended for inclusion in the message.  The actual way the line is encoded in the message is handled via a later compilation process.
+
+# Wrinkles of the assembled message
+ * Lines of the form `(....);` should now have their outer parenthesis removed, becoming `....;` - this was part of a reform to strip away any unnecessary nesting, but not all sections have been rewritten to reflect this.  This should eventually become consistent.
+ * Lines of `demo | ....;` will currently be replaced with `= <val> | ....;` in the actual message, where `<val>` is the result of evaluating the statement after `demo`.  This feature was handy in a section or two, but isn't by any means essential, so maybe this wrinkle should get removed. 
