@@ -73,4 +73,65 @@ is:square | unary 1 1 1 1 1 1 1 1 1 0;
 
 # Wrinkles of the assembled message
  * Lines of the form `(....);` should now have their outer parenthesis removed, becoming `....;` - this was part of a reform to strip away any unnecessary nesting, but not all sections have been rewritten to reflect this.  This should eventually become consistent.
- * Lines of `demo | ....;` will currently be replaced with `= <val> | ....;` in the actual message, where `<val>` is the result of evaluating the statement after `demo`.  This feature was handy in a section or two, but isn't by any means essential, so maybe this wrinkle should get removed. 
+ * Lines of the form `demo | ....;` will currently be replaced with `= <val> | ....;` in the actual message, where `<val>` is the result of evaluating the statement after `demo`.  This feature was handy in a section or two, but isn't by any means essential, so maybe this wrinkle should get removed. 
+
+# Encoding the message
+
+The format of `assem.txt` evolved over time and is a bit awkward to work with.  To get to a firmer
+starting point for processing the message, `assem.txt` is parsed into `assem.json` which looks like
+this:
+
+```json
+[
+...
+  {
+    "role": "comment",
+    "lines": [
+      "# note the appearance of new in the next line --",
+      "# this is the only difference to previous version"
+    ]
+  },
+  {
+    "role": "code",
+    "lines": [
+      "define point1 (point new 1 11);"
+    ]
+  },
+  {
+    "role": "code",
+    "lines": [
+      "define point2 (point new 2 22);"
+    ]
+  },
+...
+]
+```
+
+We now have a list of elements, where each element has a clear role (currently `comment`, `code`, `file`
+meaning section, and `gate`).  Once we have `assem.json`, we start enriching the `code` elements,
+saving the results in the creatively-named `build/transform/assem2.json`.  A `code` section might
+expand to, for example:
+```
+  {
+    "role": "code",
+    "lines": [
+      "is:int | unary 1 1 1 1 1 0;"
+    ],
+    "code": "210110111302321111111132132132132132132032233",
+    "parse": [
+      "is:int",
+      [
+        -1,
+        "unary",
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    ],
+    "stanza": 10
+  },
+```
+The terribly named `code` subfield is the default encoding of the message.
