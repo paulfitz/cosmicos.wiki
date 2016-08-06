@@ -13,6 +13,9 @@ This is a good idea, I'll look into it. - aw1231
 
 I don't know of anyone has done this.  I personally have had fun trying to decode other people's messages, including dearet - <https://github.com/paulfitz/dearet/blob/master/outcome.scm> - paulfitz
 
+This is really cool! How long did you need to decode? Did you do it by hand or did you write some algorithm?
+(see next question ;-)) - joha2
+
 * Is it possible to decode the message in an automated way (without to many assumptions), i.e. to generate a parsing tree or to perform a lexical analysis? Are there results or tools in computer science which allow that? Since an AI or ET who receives your message should have such a tool or result at hand, at least approximately ;-)
 
 I'm sure it is possible.  The decoder script that you wrote kinda starts on this in some capacity.
@@ -84,4 +87,4 @@ OK, understood: At top level one may not use `()`
 	cosmicos> < 4 3
 	0
 
-@joha2 can you file this as a bug if you're still seeing `(< 4 3)` failing to work when running `cosh.js`?
+@joha2 can you file this as a bug if you're still seeing `(< 4 3)` failing to work when running `cosh.js`? Yes, done, see #18
