@@ -68,23 +68,3 @@ I'm sure it is possible.  The decoder script that you wrote kinda starts on this
    
 
 * Do you already have a symbol for infinity or is there an implementation for limiting procedures?
-
-### `Cosh.js`:
-The cosh seems not to work correctly for me:
-
-	cosmicos> (< 3 4)
-	1
-	cosmicos> (< 4 3)
-	Problem with 0 (intro)
-
-What did I do wrong?
- 
-Comment: It seems that there is no `False` in the list of operators when you call `help`. 
-OK, understood: At top level one may not use `()`
-
-	cosmicos> < 3 4
-	1
-	cosmicos> < 4 3
-	0
-
-@joha2 can you file this as a bug if you're still seeing `(< 4 3)` failing to work when running `cosh.js`? Yes, done, see #18
