@@ -43,14 +43,13 @@ An additional analysis to decide whether the message is a purely random signal o
 
 For the following pictures also so-called n-grams (strings with n characters) were analysed in their respective frequencies. Therefore we plotted the entropy over the length of the n-grams for certain 'codes', namely Moby Dick (blue), CosmicOS (green), the METI-Message (magenta) in different encodings and for a random signal (red) containing only the characters 0, 1, 2, 3.
 
-![entropy](https://github.com/joha2/cosmicos/blob/master/wiki_images/COS_entropy_ngram-length.png)
-
-(TODO: once the next pullrequest is accepted, change link location to THIS git repo)
+![entropy](https://cloud.githubusercontent.com/assets/12564815/17652069/f36c6342-6273-11e6-8aa0-5676a7736c60.png)
 
 As you can see:
 * The random signal has always an entropy near `1` for all n
+* Another random signal with Poisson distributed characters `0123` (p = 0.1) also has a very distinct shape in its entropy plot
 * The Moby Dick signal has a local minimum and quickly goes up to `1` which means that very long n-grams (>20 characters) are nearly equally distributed and carry no information anymore; further it decays very fast to zero a little after `n=20` which means that there were just no words with this length which only contain `0123456780abcde...'.
-* The CosmicOS has a broad local minium (indicating information carrying blocks of varying length) and grows slowly up to one which means that also very long n-grams carry some information (think of the unless gates graphics)
+* The CosmicOS signal has a broad local minium (indicating information carrying blocks of varying length) and grows slowly up to one which means that also very long n-grams carry some information (think of the unless gates graphics). There are also some small dips appearing.
 * The METI message shows nearly the same behaviour as the CosmicOS code, but there are spikes in the entropy. My guess is that these are the block lengths in the signal (because the METI message is encoded as 8-character blocks containing the number 0, 1, 2, 3, 4, 5, 6, 7); therefore the deepest spike appears at `n=8`
 * Since there is no signal like `111111...` appearing there is no zero entropy signal
 
