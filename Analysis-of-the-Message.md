@@ -7,7 +7,7 @@ by translating the numbers into floats and fill up the missing numbers by NaNs. 
 into different lines is of course arbitrary. But it helps to see the gate-pictures or some other
 regular structures which provides a first orientation for at least a human receiver ;-).
 
-![message picture](https://github.com/paulfitz/cosmicos/blob/master/wiki_images/COS_message_picture.png)
+![message picture](https://cloud.githubusercontent.com/assets/12564815/17677391/da189e5a-6332-11e6-87c7-e21fa777df42.png)
 
 TODO: Insert picture with pixel lines only up to delimiter symbol `2233`
 
