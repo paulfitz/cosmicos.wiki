@@ -1,12 +1,10 @@
 # Welcome to the cosmicos wiki!
 
-
-
 ## Some Questions (pre FAQ) 
 
 In the following I want to ask some questions about CosmicOS.
 
-### Message in general:
+### Message in general
 * Did you ever hand the message over to some person which should decode it like the test message in the METI initiative <http://www.dearet.org/> (i.e. without any knowledge of it)?
 
 This is a good idea, I'll look into it. - aw1231
@@ -21,7 +19,6 @@ This is really cool! How long did you need to decode? Did you do it by hand or d
 I'm sure it is possible.  The decoder script that you wrote kinda starts on this in some capacity.
 
 * Connected with Question no. 2: Should ET or AI compile the message to receive an implementation like `cosh.js` at the end of the day?
-* I wondered if it is possible to train a neural network to decode your message.
 * Are the bitcodes prefix free? Would that be an improvement for the decoding?
 * Did you already think about redundancy in the message body in case there are some signal errors?
 * I am not really into Scheme but for a more coherent syntax I would suggest to formulate every line of code
@@ -29,7 +26,7 @@ I'm sure it is possible.  The decoder script that you wrote kinda starts on this
   This should also be no problem for the is:int stuff `(is:int (unary (1) (0)))`. Is there any problem with such
   a syntax unification which I am not aware of?
 
-### Message specific:
+### Message specific
 * Would it be a good idea to use blocks like in the METI initiative consisting of 8 numbers (for redundancy reasons) to encode your `0`, `1`, `2`, `3` alphabet?
 * Would it also be possible to encode the "end-of-command" `;` by another value instead of using `(())` or `2233` (e.g. `4`)? Comment: From an automatic translation view maybe the commands should also be embraced in `(` and `)` instead of being finalized by a new symbol.
 * When I tried to decode your message without putting to much knowledge into the decoder, I first tried to find the separators. I saw that `2` and `3` appear
@@ -38,15 +35,16 @@ I'm sure it is possible.  The decoder script that you wrote kinda starts on this
 * Why did you start the message with this is:int stuff? Isn't it more intuitive to start with comparisons and afterwards do this "number", "square", "prime" stuff?
   (I know in a C++ program one writes `int a = 1;` before using `a` ;-))
 
-### Unary:
+### Unary
 * Why did you name this operator "unary"? I thought an "unary" operator has only one operand? The "unary" operator in cosmicos has arbitrarily many operands.
 * Why is "unary" not defined by "intro"?
 * Did you use "unary" as some kind of of "no-op" operator?
 
-### Real numbers:
+### Real numbers
 * I wondered why you care about real numbers? Is it not possible to rewrite all floating point (rational) numbers into the form (div int int)? A friend of mine mentioned that real numbers themselves might be a more or less cultural product whereas natural numbers, integer numbers, or rational numbers are not. I could ask him for a reference.
-* Natural constants like pi, e, and sqrt(2) can be formulated recursively (by using the appropriate series representations)
-  Perhaps one can introduce an approximation operator which approximates the result by a (div int int) form? Like `(= (approx (pi) (div 1 10)) (div 22 7)) -> True`
+* Irrational real numbers like `pi, `e, and `sqrt(2)` can be formulated recursively (by using the appropriate series representations)
+    * Perhaps one can introduce an approximation operator which approximates the result by a (div int int) form? Like `(= (approx (pi) (div 1 10)) (div 22 7)) -> True`
+    * [NEW] Irrational real numbers can also be provided as an infinite continued fraction, which is maybe more appropriate for a formulation in a programming language https://en.wikipedia.org/wiki/Continued_fraction (`e = [2; 1, 2, 1, 1, 4, 1, 1, 6, ...]`; the golden ratio is `phi = [1; 1, 1, 1, 1, 1, 1, ...]`) 
 * I saw that `div` in your implementation is able to perform the integer division. We need a symbol for a rational
   numbers, e.g., `(frac 22 7) -> (frac 22 7)` or `(frac 25 5) -> (frac 5 1) -> 5`.
 * Another implementation for floating point numbers in a simple form maybe something like `(float -5 1 1 2 1 3)`
@@ -68,3 +66,5 @@ I'm sure it is possible.  The decoder script that you wrote kinda starts on this
    
 
 * Do you already have a symbol for infinity or is there an implementation for limiting procedures?
+* [NEW] For communicating physical laws which are typically written down in terms of differential equations (which is only appropriate in very late part of the message), maybe we need some concepts like infinity or limits.
+* [NEW] Can we distinguish between parts of the message which are more or less universal (I can imagine natural numbers are) and anthropocentric concepts (like things which are based on our experience and conception of reality)? Should we introduce such a distinction?
