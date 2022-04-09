@@ -44,7 +44,22 @@ I'm sure it is possible.  The decoder script that you wrote kinda starts on this
 * I wondered why you care about real numbers? Is it not possible to rewrite all floating point (rational) numbers into the form (div int int)? A friend of mine mentioned that real numbers themselves might be a more or less cultural product whereas natural numbers, integer numbers, or rational numbers are not. I could ask him for a reference.
 * Irrational real numbers like `pi, `e, and `sqrt(2)` can be formulated recursively (by using the appropriate series representations)
     * Perhaps one can introduce an approximation operator which approximates the result by a (div int int) form? Like `(= (approx (pi) (div 1 10)) (div 22 7)) -> True`
-    * [NEW] Irrational real numbers can also be provided as an infinite continued fraction, which is maybe more appropriate for a formulation in a programming language https://en.wikipedia.org/wiki/Continued_fraction (`e = [2; 1, 2, 1, 1, 4, 1, 1, 6, ...]`; the golden ratio is `phi = [1; 1, 1, 1, 1, 1, 1, ...]`) 
+    * [NEW] Irrational real numbers can also be provided as an infinite continued fraction, which is maybe more appropriate for a formulation in a programming language https://en.wikipedia.org/wiki/Continued_fraction (`e = [2; 1, 2, 1, 1, 4, 1, 1, 6, ...]`; the golden ratio is `phi = [1; 1, 1, 1, 1, 1, 1, ...]`). Here an example code for the conversion of a continued fraction representation into a rational number. It is implemented in racket such that it is maybe easy to be translated into Scheme:
+
+```racket
+#lang typed/racket
+
+(: continued-fraction-regular ((Listof Integer) . -> . Number))
+(define (continued-fraction-regular list-of-integers)
+  (if (empty? list-of-integers)
+      0
+      (let ([first-element (first list-of-integers)])
+        (if (= (length list-of-integers) 1)
+            first-element
+            (+ first-element
+               (/ 1 (continued-fraction-regular (rest list-of-integers))))))))
+```
+
 * I saw that `div` in your implementation is able to perform the integer division. We need a symbol for a rational
   numbers, e.g., `(frac 22 7) -> (frac 22 7)` or `(frac 25 5) -> (frac 5 1) -> 5`.
 * Another implementation for floating point numbers in a simple form maybe something like `(float -5 1 1 2 1 3)`
